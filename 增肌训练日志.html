@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>农场增肌日志 · 星露谷风</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #7ec8f5;
+      --sky-mid: #a8d8f0;
+      --grass: #6aaa3c;
+      --grass-dark: #4f8a2c;
+      --wood: #8b5a2b;
+      --wood-dark: #5c3a18;
+      --wood-light: #c4894a;
+      --parchment: #f8e7c1;
+      --parchment-2: #f3d9a4;
+      --cream: #fff6de;
+      --ink: #3b2412;
+      --muted: #7a5a3a;
+      --green: #3f9b3a;
+      --green-bright: #6fd35a;
+      --gold: #f0c84a;
+      --gold-dark: #c99520;
+      --heart: #e85d7a;
+      --water: #4aa3d8;
+      --shadow: 4px 4px 0 var(--wood-dark);
+      --font-display: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+      --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-body);
+      background:
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, #cfe9a8 58%, var(--grass) 78%, var(--grass-dark) 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 8px 8px;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 120px;
+    }
+
+    .pixel-panel {
+      background: linear-gradient(180deg, var(--cream), var(--parchment));
+      border: 4px solid var(--wood);
+      border-radius: var(--radius);
+      box-shadow:
+        inset 3px 3px 0 rgba(255,255,255,.55),
+        inset -3px -3px 0 rgba(139,90,43,.18),
+        var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding-top: 18px;
+      padding-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "☁ ☁    ☀";
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      right: 12px;
+      font-size: 0.95rem;
+      opacity: 0.55;
+      letter-spacing: 0.4em;
+      pointer-events: none;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      margin: 10px 0 6px;
+      color: var(--wood-dark);
+      text-shadow: 2px 2px 0 var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      max-width: 34em;
+      margin: 0 auto;
+    }
+
+    .energy-wrap { margin-top: 14px; }
+    .energy-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: var(--font-display);
+    }
+    .energy-bar {
+      height: 22px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 4px;
+      background: #2b2118;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 2px #5a4330;
+    }
+    .energy-fill {
+      height: 100%;
+      width: 0%;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--green-bright),
+          var(--green-bright) 6px,
+          var(--green) 6px,
+          var(--green) 12px
+        );
+      transition: width 0.35s ease;
+    }
+
+    h3, h2 {
+      font-family: var(--font-display);
+      color: var(--wood-dark);
+      margin: 0 0 8px;
+    }
+    h3 { font-size: 1.15rem; }
+    h2 { font-size: 1.25rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .set-row { grid-template-columns: 40px 1fr 1fr 48px !important; }
+      .toolbar { gap: 6px; padding: 10px; }
+      .btn { padding: 9px 12px; font-size: 0.86rem; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, select, textarea, button { font: inherit; color: var(--ink); }
+    input, select, textarea {
+      width: 100%;
+      border: 3px solid var(--wood);
+      border-radius: 4px;
+      padding: 9px 11px;
+      background: #fffaf0;
+      box-shadow: inset 2px 2px 0 rgba(92,58,24,.08);
+    }
+    input:focus, textarea:focus, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 1px;
+    }
+    textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
+    textarea.tall { min-height: 120px; }
+
+    .hint {
+      background: #fff3c9;
+      border: 3px dashed var(--gold-dark);
+      color: var(--wood-dark);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    details.advice-box {
+      background: #e7f6d4;
+      border: 3px solid var(--grass-dark);
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+    }
+    details.advice-box.warn {
+      background: #ffe9c2;
+      border-color: var(--gold-dark);
+    }
+    details.advice-box summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      color: var(--wood-dark);
+      list-style: none;
+      user-select: none;
+    }
+    details.advice-box summary::-webkit-details-marker { display: none; }
+    details.advice-box summary::before {
+      content: "▶ ";
+      color: var(--green);
+      font-size: 0.75em;
+    }
+    details.advice-box[open] summary::before { content: "▼ "; }
+    .advice-body {
+      margin-top: 8px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .tab {
+      border: 3px solid var(--wood);
+      background: linear-gradient(180deg, #ffe7b0, #f0c984);
+      border-radius: 4px;
+      padding: 8px 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: var(--font-display);
+      box-shadow: 2px 2px 0 var(--wood-dark);
+      transition: transform 0.12s ease;
+    }
+    .tab:hover { transform: translateY(-1px); }
+    .tab:active { transform: translateY(1px); box-shadow: 1px 1px 0 var(--wood-dark); }
+    .tab.active {
+      background: linear-gradient(180deg, var(--green-bright), var(--green));
+      color: #fff;
+      border-color: var(--grass-dark);
+      text-shadow: 1px 1px 0 rgba(0,0,0,.25);
+    }
+    .tab.done::after {
+      content: " ♥";
+      color: var(--heart);
+    }
+    .tab.active.done::after { color: #ffe0e8; }
+    .tab.rest { opacity: 0.92; }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+    .plan { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+    .badge {
+      display: inline-block;
+      background: var(--water);
+      color: #fff;
+      border: 2px solid #2f6f99;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-family: var(--font-display);
+      box-shadow: 2px 2px 0 #2f6f99;
+    }
+    .badge.rest {
+      background: #b7a0d9;
+      border-color: #6f5a93;
+      box-shadow: 2px 2px 0 #6f5a93;
+    }
+
+    .exercise {
+      border-top: 3px solid rgba(139,90,43,.25);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .exercise-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .exercise-title strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+    .mini-btn {
+      border: 2px solid var(--wood);
+      background: #fff0c8;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-family: var(--font-display);
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 1fr 52px;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: rgba(255,255,255,.35);
+      border-radius: 4px;
+    }
+    .set-idx {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 10px;
+      font-family: var(--font-display);
+    }
+    .check {
+      width: 46px;
+      height: 46px;
+      border: 3px solid var(--wood);
+      border-radius: 4px;
+      background: #fffaf0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      color: transparent;
+      box-shadow: 2px 2px 0 var(--wood-dark);
+    }
+    .check.on {
+      background: linear-gradient(180deg, #ffd0dc, #ff9db3);
+      border-color: #b83d5a;
+      color: var(--heart);
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .rest-box { padding: 4px 0 10px; color: var(--muted); line-height: 1.6; }
+    .day-progress {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+    }
+
+    .toolbar {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(248,231,193,.92), rgba(243,217,164,.97));
+      border-top: 4px solid var(--wood);
+      box-shadow: 0 -4px 0 rgba(92,58,24,.15);
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .btn {
+      border: 3px solid var(--wood-dark);
+      background: linear-gradient(180deg, #ffe7b0, #e7b86a);
+      border-radius: 4px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      box-shadow: 2px 2px 0 var(--wood-dark);
+    }
+    .btn:hover { filter: brightness(1.04); }
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 1px 1px 0 var(--wood-dark);
+    }
+    .btn.primary {
+      background: linear-gradient(180deg, var(--green-bright), var(--green));
+      color: #fff;
+      border-color: var(--grass-dark);
+      text-shadow: 1px 1px 0 rgba(0,0,0,.2);
+    }
+    .btn.warn {
+      background: linear-gradient(180deg, #ffb4b4, #e86a6a);
+      color: #fff;
+      border-color: #9b3030;
+    }
+
+    .status {
+      text-align: center;
+      color: var(--wood-dark);
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      margin: 8px 0 4px;
+      font-family: var(--font-display);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--cream);
+      border: 3px solid var(--wood);
+      border-radius: 4px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+      font-family: var(--font-display);
+      max-width: min(90vw, 420px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero pixel-panel">
+      <div class="brand">农场增肌日志</div>
+      <div class="sub">星露谷物语风训练手册 · 记录重量次数 · 带着建议去变强</div>
+      <div class="energy-wrap">
+        <div class="energy-label">
+          <span>本周能量</span>
+          <span id="energyText">0%</span>
+        </div>
+        <div class="energy-bar" aria-hidden="true">
+          <div class="energy-fill" id="energyFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hint">
+      用法：先看建议（可折叠）→ 填实际重量/次数并点爱心完成 → 导出带日期的文件发给教练。
+      修改会实时自动保存到本机浏览器；左右方向键切换星期；动作旁可「本组全打卡」。
+    </div>
+
+    <section class="pixel-panel">
+      <h3>农夫档案</h3>
+      <div class="grid-2">
+        <div>
+          <label>姓名/备注</label>
+          <input id="profileName" placeholder="可选" autocomplete="nickname" />
+        </div>
+        <div>
+          <label>周期</label>
+          <input id="profileWeek" placeholder="第1周" />
+        </div>
+        <div>
+          <label>身高 (cm)</label>
+          <input id="profileHeight" type="number" inputmode="decimal" step="0.1" value="180" />
+        </div>
+        <div>
+          <label>体重 (斤)</label>
+          <input id="profileWeight" type="number" inputmode="decimal" step="0.1" value="139" />
+        </div>
+        <div>
+          <label>目标</label>
+          <input id="profileGoal" value="增肌" />
+        </div>
+        <div>
+          <label>日期范围</label>
+          <input id="profileDates" placeholder="如 2026-03-23 ~ 03-29" />
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label>本周备注（睡眠/饮食/伤痛等）</label>
+        <textarea id="profileNotes" placeholder="例如：睡眠一般；蛋白大概吃到…"></textarea>
+      </div>
+    </section>
+
+    <section class="pixel-panel">
+      <h3>村长（教练）告示</h3>
+      <details class="advice-box warn" open>
+        <summary>总建议（点击折叠）</summary>
+        <div class="advice-body" id="coachSummaryView"></div>
+      </details>
+      <label>补充笔记</label>
+      <textarea id="coachNotes" class="tall" placeholder="可在此追加你的理解或教练新建议…"></textarea>
+    </section>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="训练日"></div>
+    <div id="dayPanels"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="toolbar">
+    <button class="btn primary" type="button" id="btnSave">立即保存</button>
+    <button class="btn" type="button" id="btnExportJson">导出 JSON</button>
+    <button class="btn" type="button" id="btnExportHtml">导出 HTML</button>
+    <button class="btn" type="button" id="btnImport">导入</button>
+    <button class="btn warn" type="button" id="btnReset">重置记录</button>
+    <input id="importFile" type="file" accept="application/json,.json" class="hidden" />
+  </div>
+
+  <script>
+    const COACH_SUMMARY = [
+      "档案：男 · 180cm · 139斤（约69.5kg）· 目标增肌（微增重）。",
+      "一周安排：一推 / 二拉 / 三腿 / 四休 / 五推巩固 / 六拉+后链 / 日休。",
+      "增肌原则：每组接近力竭（留1–2次）；能稳做满12次下周+2.5kg；蛋白约130–150g/天；体重目标每周+0.2–0.4kg；睡眠7h+。",
+      "周一已写入你的真实实测。其余日重量为起始建议，第1组找感，按实际调整。",
+      "分析后优先加压：推胸（偏保守）；推肩质量好可略加重把次数压回8–12；下压少降重量；俯卧撑提前做或改斜板。"
+    ].join("\n");
+
+    const PLAN = [
+      {
+        id: "mon",
+        name: "周一",
+        title: "上肢推（真实记录）",
+        rest: false,
+        focus: "胸 / 肩 / 三头",
+        advice: "以下是你的实测成绩。分析：推肩质量最好；推胸偏轻松可加压；夹胸第三组掉量正常；下压第三组降重过多；俯卧撑放最后次数过低收益小。\n下周调整建议：推胸正式组试32.5–35kg×8–12；推肩可试52.5kg把次数压到8–12；夹胸维持30kg目标第3组≥10；下压尽量固定7.5kg；俯卧撑改到推胸后或改斜板8–12，无效可删。",
+        exercises: [
+          {
+            name: "器械坐姿推胸",
+            plan: "正常 · 间歇90s · 实测已填",
+            advice: "1.25×12视为热身。正式组30×12偏保守。下周：热身后正式组试32.5kg，做不满8再回30kg并真正接近力竭。",
+            sets: [
+              { kg: 1.25, reps: 12, done: true },
+              { kg: 30, reps: 12, done: true },
+              { kg: 30, reps: 12, done: true }
+            ]
+          },
+          {
+            name: "器械推肩",
+            plan: "力竭 · 间歇75s · 实测已填",
+            advice: "50×15说明偏轻或耐力强。增肌更建议8–12。下周可试52.5kg；第3组可回到50/45保质量。",
+            sets: [
+              { kg: 50, reps: 15, done: true },
+              { kg: 50, reps: 13, done: true },
+              { kg: 45, reps: 11, done: true }
+            ]
+          },
+          {
+            name: "坐姿器械夹胸",
+            plan: "力竭 · 间歇60s · 实测已填",
+            advice: "前两组稳定，第三组8次说明到位。维持30kg，争取第3组≥10；顶峰挤胸1秒。",
+            sets: [
+              { kg: 30, reps: 12, done: true },
+              { kg: 30, reps: 12, done: true },
+              { kg: 30, reps: 8, done: true }
+            ]
+          },
+          {
+            name: "绳索下压",
+            plan: "力竭 · 间歇60s · 实测已填",
+            advice: "7.5×12×2后直接砍到5×7掉太猛。下周固定7.5kg咬第三组；实在不行只降到6.25kg。",
+            sets: [
+              { kg: 7.5, reps: 12, done: true },
+              { kg: 7.5, reps: 12, done: true },
+              { kg: 5, reps: 7, done: true }
+            ]
+          },
+          {
+            name: "俯卧撑",
+            plan: "力竭 · 间歇120s · 实测已填",
+            advice: "放在全部力竭后只剩3–4次，收益低。建议提前到推胸后，或斜板做到8–12；太累可删掉保主项。",
+            sets: [
+              { kg: 0, reps: 3, done: true },
+              { kg: 0, reps: 4, done: true }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tue",
+        name: "周二",
+        title: "拉",
+        rest: false,
+        focus: "背 / 二头 / 后束",
+        advice: "拉日重量为建议起始值（按你推日水平估算）。第1组找重量：轻松满12则+5kg；做不满8则-5kg。重点：下拉/划船接近力竭，少借腰摆动。",
+        exercises: [
+          {
+            name: "高位下拉 热身",
+            plan: "30kg×12 · 间歇60s",
+            advice: "只做热身，不追求力竭。",
+            sets: [{ kg: 30, reps: 12 }]
+          },
+          {
+            name: "高位下拉",
+            plan: "4组 · 45kg ×8–12 · 间歇90–120s",
+            advice: "建议起始45kg。动作：肘向髋方向拉，底部稍停。",
+            sets: [
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 }
+            ]
+          },
+          {
+            name: "坐姿划船",
+            plan: "4组 · 45kg ×8–12 · 间歇90s",
+            advice: "建议起始45kg。先收肩胛再屈肘，避免只靠手臂。",
+            sets: [
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 }
+            ]
+          },
+          {
+            name: "反向飞鸟 / 面拉",
+            plan: "3组 · 20kg ×12–15 · 间歇60s",
+            advice: "打后束与肩健康。重量服从动作，不要甩。",
+            sets: [
+              { kg: 20, reps: 12 },
+              { kg: 20, reps: 12 },
+              { kg: 20, reps: 12 }
+            ]
+          },
+          {
+            name: "器械/哑铃弯举",
+            plan: "3组 · 器械25kg 或哑铃10kg×手 · ×10–15 · 间歇60s",
+            advice: "器械记总重；哑铃记单手重量。肘固定，顶峰挤压。",
+            sets: [
+              { kg: 25, reps: 12 },
+              { kg: 25, reps: 12 },
+              { kg: 25, reps: 12 }
+            ]
+          },
+          {
+            name: "绳索锤式弯举",
+            plan: "2组 · 10kg ×12–15 · 间歇60s",
+            advice: "补肱肌与前臂，重量不必大。",
+            sets: [
+              { kg: 10, reps: 12 },
+              { kg: 10, reps: 12 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wed",
+        name: "周三",
+        title: "腿",
+        rest: false,
+        focus: "股四 / 臀腿后侧 / 小腿",
+        advice: "腿举不同品牌重量差很大，90kg只是起点。膝盖不适立刻减重。RDL宁轻勿弓背。练完腿很酸时，周六后链减量。",
+        exercises: [
+          {
+            name: "腿举 热身",
+            plan: "40kg×15 → 60kg×10",
+            advice: "充分热身膝关节与髋。",
+            sets: [
+              { kg: 40, reps: 15 },
+              { kg: 60, reps: 10 }
+            ]
+          },
+          {
+            name: "腿举",
+            plan: "4组 · 90kg ×8–12 · 间歇120s",
+            advice: "脚中位、膝脚尖同向。轻松满12→试100kg；不足8次或膝盖不适→70–80kg。",
+            sets: [
+              { kg: 90, reps: 10 },
+              { kg: 90, reps: 10 },
+              { kg: 90, reps: 10 },
+              { kg: 90, reps: 10 }
+            ]
+          },
+          {
+            name: "腿屈伸",
+            plan: "3组 · 35kg ×10–15 · 间歇75s",
+            advice: "顶端不要弹膝，控制下放。",
+            sets: [
+              { kg: 35, reps: 12 },
+              { kg: 35, reps: 12 },
+              { kg: 35, reps: 12 }
+            ]
+          },
+          {
+            name: "腿弯举",
+            plan: "3组 · 30kg ×10–15 · 间歇75s",
+            advice: "腘绳肌孤立，避免臀部代偿抬起。",
+            sets: [
+              { kg: 30, reps: 12 },
+              { kg: 30, reps: 12 },
+              { kg: 30, reps: 12 }
+            ]
+          },
+          {
+            name: "罗马尼亚硬拉",
+            plan: "3组 · 哑铃16kg×手 或杠铃40kg · ×8–12 · 间歇90–120s",
+            advice: "髋铰链：臀向后、背打直。表中40按杠铃总重；若用哑铃请改成单手重量并备注。",
+            sets: [
+              { kg: 40, reps: 10 },
+              { kg: 40, reps: 10 },
+              { kg: 40, reps: 10 }
+            ]
+          },
+          {
+            name: "站姿提踵",
+            plan: "3组 · 50kg ×12–15 · 间歇60s",
+            advice: "顶端停1秒，底部充分拉伸。",
+            sets: [
+              { kg: 50, reps: 12 },
+              { kg: 50, reps: 12 },
+              { kg: 50, reps: 12 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "thu",
+        name: "周四",
+        title: "休息",
+        rest: true,
+        focus: "恢复",
+        advice: "主动恢复：步行6–8千步即可，不练力竭。优先睡眠与蛋白。体重可早晨空腹称一次记下。",
+        noteDefault: "走路即可，不练力竭。保证睡眠与蛋白。"
+      },
+      {
+        id: "fri",
+        name: "周五",
+        title: "推（巩固）",
+        rest: false,
+        focus: "约周一强度的90%，不追求新高",
+        advice: "巩固日：比周一轻约一成，强调泵感与技术。不要和周一拼同一重量PR。若周一已加压成功，周五仍用较轻重量练控制。",
+        exercises: [
+          {
+            name: "坐姿推胸",
+            plan: "3组 · 30kg ×8–12 · 间歇90s",
+            advice: "用周一正式组或略轻。质量优先。",
+            sets: [
+              { kg: 30, reps: 10 },
+              { kg: 30, reps: 10 },
+              { kg: 30, reps: 10 }
+            ]
+          },
+          {
+            name: "器械推肩",
+            plan: "3组 · 47.5–50kg ×10–12 · 间歇75s",
+            advice: "可低于周一工作组，次数略高。",
+            sets: [
+              { kg: 50, reps: 10 },
+              { kg: 50, reps: 10 },
+              { kg: 47.5, reps: 10 }
+            ]
+          },
+          {
+            name: "坐姿夹胸",
+            plan: "3组 · 27.5–30kg ×12–15 · 间歇60s",
+            advice: "拉长离心，挤胸。",
+            sets: [
+              { kg: 30, reps: 12 },
+              { kg: 30, reps: 12 },
+              { kg: 30, reps: 12 }
+            ]
+          },
+          {
+            name: "绳索下压",
+            plan: "3组 · 7.5kg ×12–15 · 间歇60s",
+            advice: "固定7.5kg，少降重量。",
+            sets: [
+              { kg: 7.5, reps: 12 },
+              { kg: 7.5, reps: 12 },
+              { kg: 7.5, reps: 12 }
+            ]
+          },
+          {
+            name: "侧平举（可选）",
+            plan: "2组 · 哑铃6–8kg×手 ×12–15 · 间歇60s",
+            advice: "肩侧束点缀，宁可轻一点做标准。",
+            sets: [
+              { kg: 6, reps: 12 },
+              { kg: 6, reps: 12 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sat",
+        name: "周六",
+        title: "拉 + 后链",
+        rest: false,
+        focus: "背厚度 + 腘绳/臀",
+        advice: "容量低于周二。周三腿很酸时：RDL改轻或改臀推。背仍要接近力竭，但总组数更少。",
+        exercises: [
+          {
+            name: "高位下拉",
+            plan: "3组 · 40–45kg ×8–12 · 间歇90s",
+            advice: "可用周二工作组或略轻。",
+            sets: [
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 40, reps: 10 }
+            ]
+          },
+          {
+            name: "坐姿划船",
+            plan: "3组 · 40–45kg ×8–12 · 间歇90s",
+            advice: "可换握法（宽/窄）换刺激。",
+            sets: [
+              { kg: 45, reps: 10 },
+              { kg: 45, reps: 10 },
+              { kg: 40, reps: 10 }
+            ]
+          },
+          {
+            name: "直臂下压/直臂下拉",
+            plan: "3组 · 15kg ×12–15 · 间歇60s",
+            advice: "练背阔延展，手臂伸直、用背发力。",
+            sets: [
+              { kg: 15, reps: 12 },
+              { kg: 15, reps: 12 },
+              { kg: 15, reps: 12 }
+            ]
+          },
+          {
+            name: "RDL 或臀推",
+            plan: "3组 · RDL同周三或轻一档；臀推约60kg ×10–12 · 间歇90s",
+            advice: "腿酸选臀推；状态好做轻一点RDL。表中重量可按实际改。",
+            sets: [
+              { kg: 40, reps: 10 },
+              { kg: 40, reps: 10 },
+              { kg: 40, reps: 10 }
+            ]
+          },
+          {
+            name: "弯举",
+            plan: "3组 · 22.5–25kg ×10–12 · 间歇60s",
+            advice: "收尾二头，控制晃动。",
+            sets: [
+              { kg: 25, reps: 10 },
+              { kg: 25, reps: 10 },
+              { kg: 22.5, reps: 10 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sun",
+        name: "周日",
+        title: "休息",
+        rest: true,
+        focus: "完全休息",
+        advice: "完全休息或轻松散步。回顾本周导出记录，准备发给教练分析下周重量。",
+        noteDefault: "完全休息或轻松散步。"
+      }
+    ];
+
+    const STORAGE_KEY = "hypertrophy-log-v3";
+    let state = null;
+    let activeDay = "mon";
+    let toastTimer = null;
+
+    function deepClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+    function defaultState() {
+      const days = {};
+      PLAN.forEach((day) => {
+        if (day.rest) {
+          days[day.id] = { note: day.noteDefault || "", done: false };
+          return;
+        }
+        days[day.id] = {
+          note: "",
+          exercises: day.exercises.map((ex) => ({
+            name: ex.name,
+            sets: ex.sets.map((s) => ({
+              kg: s.kg,
+              reps: s.reps,
+              done: !!s.done
+            }))
+          }))
+        };
+      });
+      return {
+        profile: {
+          name: "",
+          week: "第1周",
+          height: 180,
+          weightJin: 139,
+          goal: "增肌",
+          dates: "",
+          notes: "",
+          coachNotes: ""
+        },
+        meta: { coachSummary: COACH_SUMMARY },
+        days,
+        updatedAt: null
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function setStatus(msg) {
+      document.getElementById("status").textContent = msg || "";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return migrateState(JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function migrateState(parsed) {
+      const base = defaultState();
+      if (!parsed || typeof parsed !== "object") return base;
+      base.profile = { ...base.profile, ...(parsed.profile || {}) };
+      base.meta = { ...base.meta, ...(parsed.meta || {}) };
+      if (!base.meta.coachSummary) base.meta.coachSummary = COACH_SUMMARY;
+      PLAN.forEach((day) => {
+        const src = (parsed.days && parsed.days[day.id]) || {};
+        if (day.rest) {
+          base.days[day.id] = {
+            note: src.note != null ? src.note : base.days[day.id].note,
+            done: !!src.done
+          };
+          return;
+        }
+        const exs = Array.isArray(src.exercises) ? src.exercises : [];
+        base.days[day.id].note = src.note || "";
+        base.days[day.id].exercises = day.exercises.map((ex, i) => {
+          const srcEx = exs[i] || {};
+          const srcSets = Array.isArray(srcEx.sets) ? srcEx.sets : [];
+          return {
+            name: ex.name,
+            sets: ex.sets.map((s, j) => {
+              const ss = srcSets[j] || {};
+              return {
+                kg: ss.kg != null && ss.kg !== "" ? Number(ss.kg) : s.kg,
+                reps: ss.reps != null && ss.reps !== "" ? Number(ss.reps) : s.reps,
+                done: !!ss.done
+              };
+            })
+          };
+        });
+      });
+      base.updatedAt = parsed.updatedAt || null;
+      return base;
+    }
+
+    function dayStats(dayId) {
+      const day = PLAN.find((d) => d.id === dayId);
+      const ds = state.days[dayId];
+      if (!day || !ds) return { total: 0, done: 0, complete: false };
+      if (day.rest) {
+        return { total: 1, done: ds.done ? 1 : 0, complete: !!ds.done };
+      }
+      let total = 0;
+      let done = 0;
+      (ds.exercises || []).forEach((ex) => {
+        (ex.sets || []).forEach((s) => {
+          total += 1;
+          if (s.done) done += 1;
+        });
+      });
+      return { total, done, complete: total > 0 && done === total };
+    }
+
+    function weekProgress() {
+      let total = 0;
+      let done = 0;
+      PLAN.forEach((day) => {
+        const s = dayStats(day.id);
+        total += s.total;
+        done += s.done;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { total, done, pct };
+    }
+
+    function updateEnergy() {
+      const { done, total, pct } = weekProgress();
+      document.getElementById("energyFill").style.width = pct + "%";
+      document.getElementById("energyText").textContent = pct + "% · " + done + "/" + total;
+    }
+
+    function saveState(silent) {
+      readProfileFromForm();
+      readActiveDayFromDom();
+      state.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        setStatus("保存失败：浏览器存储已满或不可用");
+        showToast("保存失败");
+        return false;
+      }
+      updateEnergy();
+      if (!silent) {
+        setStatus("已保存（" + formatTime(state.updatedAt) + "）");
+        showToast("存档成功 ♥");
+      } else {
+        setStatus("已实时保存 " + formatTime(state.updatedAt));
+      }
+      return true;
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "";
+      try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function exportStamp() {
+      const d = new Date();
+      return (
+        d.getFullYear() + "-" +
+        pad2(d.getMonth() + 1) + "-" +
+        pad2(d.getDate()) + "_" +
+        pad2(d.getHours()) +
+        pad2(d.getMinutes())
+      );
+    }
+
+    function exportBasename() {
+      const week = (state.profile.week || "训练").replace(/[\\/:*?"<>|]/g, "_");
+      return "增肌训练日志-" + week + "-" + exportStamp();
+    }
+
+    function readProfileFromForm() {
+      state.profile.name = document.getElementById("profileName").value.trim();
+      state.profile.week = document.getElementById("profileWeek").value.trim();
+      state.profile.height = Number(document.getElementById("profileHeight").value || 0);
+      state.profile.weightJin = Number(document.getElementById("profileWeight").value || 0);
+      state.profile.goal = document.getElementById("profileGoal").value.trim();
+      state.profile.dates = document.getElementById("profileDates").value.trim();
+      state.profile.notes = document.getElementById("profileNotes").value.trim();
+      state.profile.coachNotes = document.getElementById("coachNotes").value.trim();
+      state.meta.coachSummary = COACH_SUMMARY;
+    }
+
+    function fillProfileForm() {
+      const p = state.profile;
+      document.getElementById("profileName").value = p.name || "";
+      document.getElementById("profileWeek").value = p.week || "";
+      document.getElementById("profileHeight").value = p.height ?? "";
+      document.getElementById("profileWeight").value = p.weightJin ?? "";
+      document.getElementById("profileGoal").value = p.goal || "";
+      document.getElementById("profileDates").value = p.dates || "";
+      document.getElementById("profileNotes").value = p.notes || "";
+      document.getElementById("coachNotes").value = p.coachNotes || "";
+      document.getElementById("coachSummaryView").textContent = (state.meta && state.meta.coachSummary) || COACH_SUMMARY;
+    }
+
+    function readActiveDayFromDom() {
+      const panel = document.querySelector('.day-panel[data-day="' + activeDay + '"]');
+      if (!panel || !state.days[activeDay]) return;
+      const dayPlan = PLAN.find((d) => d.id === activeDay);
+      const noteEl = panel.querySelector("[data-note]");
+      if (noteEl) state.days[activeDay].note = noteEl.value;
+
+      if (dayPlan.rest) {
+        const doneEl = panel.querySelector("[data-rest-done]");
+        state.days[activeDay].done = !!(doneEl && doneEl.classList.contains("on"));
+        return;
+      }
+
+      panel.querySelectorAll("[data-ex]").forEach((exEl) => {
+        const ei = Number(exEl.getAttribute("data-ex"));
+        exEl.querySelectorAll("[data-set]").forEach((setEl) => {
+          const si = Number(setEl.getAttribute("data-set"));
+          const kg = setEl.querySelector("[data-kg]").value;
+          const reps = setEl.querySelector("[data-reps]").value;
+          const done = setEl.querySelector("[data-done]").classList.contains("on");
+          state.days[activeDay].exercises[ei].sets[si] = {
+            kg: kg === "" ? "" : Number(kg),
+            reps: reps === "" ? "" : Number(reps),
+            done
+          };
+        });
+      });
+    }
+
+    function switchDay(dayId) {
+      readActiveDayFromDom();
+      activeDay = dayId;
+      render();
+      const activeTab = document.querySelector(".tab.active");
+      if (activeTab) activeTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      PLAN.forEach((day) => {
+        const stats = dayStats(day.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab"
+          + (day.id === activeDay ? " active" : "")
+          + (day.rest ? " rest" : "")
+          + (stats.complete ? " done" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", day.id === activeDay ? "true" : "false");
+        btn.textContent = day.name + (day.rest ? "·休" : "");
+        btn.title = stats.complete ? "已完成" : (day.rest ? "休息日" : ("进度 " + stats.done + "/" + stats.total));
+        btn.addEventListener("click", () => switchDay(day.id));
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderDayPanels() {
+      const root = document.getElementById("dayPanels");
+      root.innerHTML = "";
+      const day = PLAN.find((d) => d.id === activeDay);
+      if (!day) return;
+
+      const panel = document.createElement("section");
+      panel.className = "pixel-panel day-panel";
+      panel.dataset.day = day.id;
+
+      const dayState = state.days[day.id];
+      const stats = dayStats(day.id);
+      let html = "";
+      html += '<div class="day-head">';
+      html += "<div><h2>" + escapeHtml(day.name + "｜" + day.title) + "</h2>";
+      html += '<div class="plan" style="margin-top:4px">' + escapeHtml(day.focus) + "</div></div>";
+      html += '<span class="badge' + (day.rest ? " rest" : "") + '">' + (day.rest ? "休息日" : "训练日") + "</span></div>";
+      html += '<div class="day-progress">今日进度：' + stats.done + " / " + stats.total + (stats.complete ? " ♥ 完成" : "") + "</div>";
+
+      if (day.advice) {
+        html += '<details class="advice-box warn"' + (day.id === "mon" ? " open" : "") + ">";
+        html += "<summary>当日建议 / 调整</summary>";
+        html += '<div class="advice-body">' + escapeHtml(day.advice) + "</div></details>";
+      }
+
+      if (day.rest) {
+        html += '<div class="rest-box">今天适合散步、晒太阳、吃得好一点。点爱心表示已按休息执行。</div>';
+        html += '<div style="margin-bottom:10px;display:flex;gap:10px;align-items:center">';
+        html += '<button type="button" class="check' + (dayState.done ? " on" : "") + '" data-rest-done aria-label="标记休息完成">' + (dayState.done ? "♥" : "") + "</button>";
+        html += '<span class="plan">已按休息执行</span></div>';
+      } else {
+        day.exercises.forEach((ex, ei) => {
+          const exState = dayState.exercises[ei];
+          html += '<div class="exercise" data-ex="' + ei + '">';
+          html += '<div class="exercise-title"><strong>' + escapeHtml(ex.name) + "</strong>";
+          html += '<button type="button" class="mini-btn" data-mark-all="' + ei + '">本组全打卡</button></div>';
+          html += '<div class="plan">处方：' + escapeHtml(ex.plan) + "</div>";
+          if (ex.advice) {
+            html += '<details class="advice-box"><summary>动作建议</summary>';
+            html += '<div class="advice-body">' + escapeHtml(ex.advice) + "</div></details>";
+          }
+          exState.sets.forEach((s, si) => {
+            html += '<div class="set-row" data-set="' + si + '">';
+            html += '<div class="set-idx">第' + (si + 1) + "组</div>";
+            html += '<div><label>重量 kg</label><input data-kg type="number" inputmode="decimal" step="0.5" value="' + (s.kg ?? "") + '" /></div>';
+            html += '<div><label>次数</label><input data-reps type="number" inputmode="numeric" step="1" value="' + (s.reps ?? "") + '" /></div>';
+            html += '<button type="button" class="check' + (s.done ? " on" : "") + '" data-done title="完成" aria-label="标记第' + (si + 1) + '组完成">' + (s.done ? "♥" : "") + "</button>";
+            html += "</div>";
+          });
+          html += "</div>";
+        });
+      }
+
+      html += '<div style="margin-top:14px"><label>当日备注</label>';
+      html += '<textarea data-note placeholder="主观疲劳、动作感受、是否疼痛…">' + escapeHtml(dayState.note || "") + "</textarea></div>";
+      panel.innerHTML = html;
+      root.appendChild(panel);
+
+      root.querySelectorAll("[data-done]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("on");
+          btn.textContent = btn.classList.contains("on") ? "♥" : "";
+          afterSetChange();
+        });
+      });
+      root.querySelectorAll("[data-rest-done]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("on");
+          btn.textContent = btn.classList.contains("on") ? "♥" : "";
+          afterSetChange();
+        });
+      });
+      root.querySelectorAll("[data-mark-all]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ei = Number(btn.getAttribute("data-mark-all"));
+          const exEl = root.querySelector('[data-ex="' + ei + '"]');
+          if (!exEl) return;
+          exEl.querySelectorAll("[data-done]").forEach((c) => {
+            c.classList.add("on");
+            c.textContent = "♥";
+          });
+          afterSetChange();
+          showToast("本动作已全打卡");
+        });
+      });
+    }
+
+    function afterSetChange() {
+      readActiveDayFromDom();
+      renderTabs();
+      updateEnergy();
+      const stats = dayStats(activeDay);
+      const prog = document.querySelector(".day-progress");
+      if (prog) prog.textContent = "今日进度：" + stats.done + " / " + stats.total + (stats.complete ? " ♥ 完成" : "");
+      autoSave();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      renderTabs();
+      renderDayPanels();
+      updateEnergy();
+      if (state.updatedAt) setStatus("上次保存：" + formatTime(state.updatedAt));
+    }
+
+    let saveTimer = null;
+    function autoSave() {
+      clearTimeout(saveTimer);
+      setStatus("正在实时保存…");
+      saveTimer = setTimeout(() => saveState(true), 180);
+    }
+
+    function isEditableField(el) {
+      if (!el || !el.tagName) return false;
+      if (el.id === "importFile" || el.type === "file") return false;
+      return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+    }
+
+    function onFieldEdit(e) {
+      if (!isEditableField(e.target)) return;
+      autoSave();
+    }
+
+    function downloadText(filename, text, mime) {
+      const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function buildExportPayload() {
+      saveState(true);
+      return {
+        ...state,
+        planSnapshot: PLAN,
+        coachSummary: COACH_SUMMARY,
+        exportedAt: new Date().toISOString()
+      };
+    }
+
+    function exportJson() {
+      const payload = buildExportPayload();
+      const name = exportBasename() + ".json";
+      downloadText(name, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      setStatus("已导出：" + name);
+      showToast("导出成功");
+    }
+
+    function exportHtml() {
+      const payload = buildExportPayload();
+      const embedState = migrateState(payload);
+      embedState.exportedAt = payload.exportedAt;
+      const html = document.documentElement.outerHTML;
+      const embed = "/*__EMBED_STATE__*/\n    const EMBEDDED_STATE = " + JSON.stringify(embedState) + ";\n    /*__EMBED_STATE_END__*/";
+      if (!/\/\*__EMBED_STATE__\*\/[\s\S]*?\/\*__EMBED_STATE_END__\*\//.test(html)) {
+        setStatus("导出失败：找不到数据嵌入标记");
+        return;
+      }
+      const out = html.replace(/\/\*__EMBED_STATE__\*\/[\s\S]*?\/\*__EMBED_STATE_END__\*\//, embed);
+      const prefix = out.trimStart().startsWith("<!DOCTYPE") ? "" : "<!DOCTYPE html>\n";
+      const name = exportBasename() + ".html";
+      downloadText(name, prefix + out, "text/html;charset=utf-8");
+      setStatus("已导出：" + name);
+      showToast("导出成功");
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = migrateState(JSON.parse(reader.result));
+          fillProfileForm();
+          activeDay = "mon";
+          render();
+          saveState(true);
+          setStatus("导入成功");
+          showToast("读档成功");
+        } catch (e) {
+          setStatus("导入失败：JSON 格式不正确");
+          showToast("读档失败");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function resetActual() {
+      if (!confirm("确定清空本周实际记录并恢复为处方重量？个人资料与补充建议会保留。")) return;
+      const profile = deepClone(state.profile);
+      state = defaultState();
+      state.profile = profile;
+      fillProfileForm();
+      render();
+      saveState(true);
+      setStatus("已重置本周实际记录");
+      showToast("记录已重置");
+    }
+
+    /*__EMBED_STATE__*/
+    const EMBEDDED_STATE = null;
+    /*__EMBED_STATE_END__*/
+
+    state = EMBEDDED_STATE ? migrateState(EMBEDDED_STATE) : loadState();
+    fillProfileForm();
+    render();
+
+    document.getElementById("btnSave").addEventListener("click", () => saveState(false));
+    document.getElementById("btnExportJson").addEventListener("click", exportJson);
+    document.getElementById("btnExportHtml").addEventListener("click", exportHtml);
+    document.getElementById("btnImport").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) importJsonFile(file);
+      e.target.value = "";
+    });
+    document.getElementById("btnReset").addEventListener("click", resetActual);
+
+    // 全局委托：输入即触发实时保存（覆盖档案、备注、各组重量次数）
+    document.addEventListener("input", onFieldEdit, true);
+    document.addEventListener("change", onFieldEdit, true);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const idx = PLAN.findIndex((d) => d.id === activeDay);
+      if (e.key === "ArrowLeft" && idx > 0) {
+        e.preventDefault();
+        switchDay(PLAN[idx - 1].id);
+      } else if (e.key === "ArrowRight" && idx < PLAN.length - 1) {
+        e.preventDefault();
+        switchDay(PLAN[idx + 1].id);
+      }
+    });
+
+    function flushSave() {
+      clearTimeout(saveTimer);
+      readProfileFromForm();
+      readActiveDayFromDom();
+      state.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) { /* ignore on unload */ }
+    }
+
+    window.addEventListener("beforeunload", flushSave);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushSave();
+    });
+  </script>
+</body>
+</html>
